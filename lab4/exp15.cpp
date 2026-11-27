@@ -1,8 +1,5 @@
-#include <iostream>
-#include <vector>
-#include <iomanip>
+#include <bits/stdc++.h>
 using namespace std;
-
 class Item
 {
 public:
@@ -11,10 +8,8 @@ public:
     double price;
 };
 
-// Display all items
 void displayCart(const vector<Item>& cart)
 {
-    cout << "\n----------- SHOPPING CART -----------\n";
     cout << left << setw(15) << "Item"
          << setw(10) << "Quantity"
          << setw(10) << "Price" << endl;
@@ -26,8 +21,6 @@ void displayCart(const vector<Item>& cart)
              << "Rs. " << item.price << endl;
     }
 }
-
-// Calculate total amount
 double calculateTotal(const vector<Item>& cart)
 {
     double total = 0;
@@ -36,11 +29,8 @@ double calculateTotal(const vector<Item>& cart)
     {
         total += item.quantity * item.price;
     }
-
     return total;
 }
-
-// Find most expensive item
 Item findMostExpensiveItem(const vector<Item>& cart)
 {
     Item expensive = cart[0];
@@ -55,8 +45,6 @@ Item findMostExpensiveItem(const vector<Item>& cart)
 
     return expensive;
 }
-
-// Apply 10% discount on items having price > Rs.1000
 void applyDiscount(vector<Item>& cart)
 {
     for (auto& item : cart)
@@ -77,15 +65,11 @@ int main()
         {"Keyboard", 1, 1500},
         {"Headphones", 1, 2000}
     };
-
-    // 1. Display cart
     displayCart(cart);
 
-    // 2. Calculate total
     cout << "\nTotal Amount: Rs. "
          << calculateTotal(cart) << endl;
 
-    // 3. Most expensive item
     Item expensive = findMostExpensiveItem(cart);
 
     cout << "\nMost Expensive Item: "
@@ -93,13 +77,12 @@ int main()
     cout << "Price: Rs. "
          << expensive.price << endl;
 
-    // 4. Apply discount
     applyDiscount(cart);
 
     cout << "\n10% discount applied on items "
          << "having price greater than Rs.1000.\n";
 
-    // 5. Updated cart and total
+
     cout << "\n----------- UPDATED CART -----------\n";
     displayCart(cart);
 
